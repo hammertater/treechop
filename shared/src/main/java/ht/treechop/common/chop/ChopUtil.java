@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.apache.commons.lang3.tuple.Pair;
 
+import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -126,7 +127,8 @@ public class ChopUtil {
             int numChopsNeeded = Math.min(10, Math.max(0, tree.numChopsNeededToFell() - tree.getChops())); // Max 10 in case numChops is set super high for instant felling
             return new FellTreeResult(level, tree, breakLeaves, tree.chop(origin, numChopsNeeded));
         } else {
-            return new ChopTreeResult(level, tree.chop(origin, numChops));
+            Collection<Chop> chops = tree.chop(origin, numChops);
+            return chops.isEmpty() ? ChopResult.IGNORED : new ChopTreeResult(level, chops);
         }
     }
 
